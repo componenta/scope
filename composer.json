@@ -1,0 +1,23 @@
+{
+    "name": "componenta/scope",
+    "description": "Shared execution scope contracts and value objects for Componenta packages",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Componenta\\Scope\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Componenta\\Scope\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable"
+}
