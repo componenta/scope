@@ -7,7 +7,7 @@
         "php": "^8.4"
     },
     "require-dev": {
-        "pestphp/pest": "^4.0"
+        "pestphp/pest": "^4.0 || ^5.5"
     },
     "autoload": {
         "psr-4": {
@@ -19,5 +19,11 @@
             "Componenta\\Scope\\Tests\\": "tests/"
         }
     },
-    "minimum-stability": "stable"
+    "minimum-stability": "stable",
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev",
+            "dev-dev": "1.0.x-dev"
+        }
+    }
 }

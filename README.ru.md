@@ -72,6 +72,8 @@ $scopes->containsAny($other); // true
 
 `Scopes::from()` принимает любой iterable из значений `ScopeInterface` и отклоняет пустой iterable.
 
+В `$scopes->items` и при обходе коллекции ключи идут подряд с нуля. Конструктор, `of()` и `from()` сохраняют порядок и повторы, отбрасывая имена аргументов и ключи исходной последовательности.
+
 ## Ошибки
 
 - `InvalidScopeException`: бросается, когда `ScopeName` получает пустое значение или `Scopes::from()` получает значение не из `ScopeInterface`.

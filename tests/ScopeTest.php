@@ -31,6 +31,18 @@ describe('ScopeName', function () {
 });
 
 describe('Scopes', function () {
+    it('keeps an ordered list including duplicates with named arguments', function (Scopes $scopes) {
+        $expected = [TestScope::HTTP, TestScope::CLI, TestScope::HTTP];
+
+        expect($scopes->items)->toBe($expected)
+            ->and(iterator_to_array($scopes))->toBe($expected);
+    })->with([
+        'constructor' => fn () => new Scopes(TestScope::HTTP, console: TestScope::CLI, again: TestScope::HTTP),
+        'factory' => fn () => Scopes::of(TestScope::HTTP, console: TestScope::CLI, again: TestScope::HTTP),
+        'unpacked keys' => fn () => Scopes::of(TestScope::HTTP, ...['cli' => TestScope::CLI, 'http' => TestScope::HTTP]),
+        'argument named rest' => fn () => new Scopes(TestScope::HTTP, TestScope::CLI, rest: TestScope::HTTP),
+    ]);
+
     it('contains a matching scope', function () {
         $scopes = Scopes::of(TestScope::HTTP, TestScope::CLI);
 
@@ -42,7 +54,8 @@ describe('Scopes', function () {
         $left = Scopes::of(TestScope::HTTP, TestScope::CLI);
         $right = Scopes::of(new ScopeName('websocket'), new ScopeName('cli'));
 
-        expect($left->containsAny($right))->toBeTrue();
+        expect($left->containsAny($right))->toBeTrue()
+            ->and($left->containsAny(Scopes::of(new ScopeName('worker'))))->toBeFalse();
     });
 
     it('creates from an iterable', function () {

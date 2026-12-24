@@ -72,6 +72,8 @@ $scopes->containsAny($other); // true
 
 `Scopes::from()` accepts any iterable of `ScopeInterface` values and rejects empty iterables.
 
+Both `$scopes->items` and iteration use consecutive keys starting at zero. The constructor, `of()` and `from()` preserve order and duplicates and discard argument names and iterable keys.
+
 ## Errors
 
 - `InvalidScopeException`: thrown when `ScopeName` receives an empty value or `Scopes::from()` receives a non-scope value.

@@ -22,7 +22,7 @@ final readonly class Scopes implements Countable, IteratorAggregate
 
     public function __construct(ScopeInterface $first, ScopeInterface ...$rest)
     {
-        $this->items = [$first, ...$rest];
+        $this->items = [$first, ...array_values($rest)];
     }
 
     public static function of(ScopeInterface $first, ScopeInterface ...$rest): self
@@ -31,7 +31,9 @@ final readonly class Scopes implements Countable, IteratorAggregate
     }
 
     /**
-     * @param iterable<ScopeInterface> $scopes
+     * @param iterable<mixed> $scopes
+     * @throws EmptyScopesException
+     * @throws InvalidScopeException
      */
     public static function from(iterable $scopes): self
     {
@@ -49,8 +51,7 @@ final readonly class Scopes implements Countable, IteratorAggregate
             throw EmptyScopesException::create();
         }
 
-        /** @var non-empty-list<ScopeInterface> $items */
-        return new self(array_shift($items), ...$items);
+        return new self(...$items);
     }
 
     public function contains(ScopeInterface $scope): bool
