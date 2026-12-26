@@ -58,15 +58,18 @@ describe('Scopes', function () {
             ->and($left->containsAny(Scopes::of(new ScopeName('worker'))))->toBeFalse();
     });
 
-    it('creates from an iterable', function () {
-        $scopes = Scopes::from((static function (): iterable {
-            yield TestScope::HTTP;
-            yield new ScopeName('websocket');
+    it('keeps keyed iterable values in order, including duplicates', function () {
+        $websocket = new ScopeName('websocket');
+        $scopes = Scopes::from((static function () use ($websocket): iterable {
+            yield 'first' => TestScope::HTTP;
+            yield 8 => $websocket;
+            yield 'first' => TestScope::HTTP;
         })());
 
-        expect($scopes)->toHaveCount(2)
-            ->and($scopes->contains(TestScope::HTTP))->toBeTrue()
-            ->and($scopes->contains(new ScopeName('websocket')))->toBeTrue();
+        $expected = [TestScope::HTTP, $websocket, TestScope::HTTP];
+        expect($scopes)->toHaveCount(3)
+            ->and($scopes->items)->toBe($expected)
+            ->and(iterator_to_array($scopes))->toBe($expected);
     });
 
     it('rejects empty iterables', function () {

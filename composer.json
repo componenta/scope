@@ -19,6 +19,14 @@
             "Componenta\\Scope\\Tests\\": "tests/"
         }
     },
+    "scripts": {
+        "test": "@php vendor/bin/pest"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
     "minimum-stability": "stable",
     "extra": {
         "branch-alias": {
